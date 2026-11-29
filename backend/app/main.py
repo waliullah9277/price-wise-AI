@@ -17,6 +17,8 @@ from app.routers import laptops, marketplace
 
 from app.routers import ml
 
+from app.routers import recommendations
+
 app = FastAPI(
     title="PriceWise AI API",
     description="Smart Reconditioned Laptop Marketplace",
@@ -58,6 +60,7 @@ app.include_router(laptops.router)
 app.include_router(marketplace.router)
 
 app.include_router(ml.router)
+app.include_router(recommendations.router)
 
 
 @app.get("/")
