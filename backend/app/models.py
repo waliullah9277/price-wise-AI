@@ -105,6 +105,11 @@ class LaptopListing(Base):
     description: Mapped[str | None] = mapped_column(
         Text, nullable=True
     )
+    
+    image_url: Mapped[str | None] = mapped_column(
+        String(300),
+        nullable=True
+    )
 
     asking_price: Mapped[Decimal] = mapped_column(
         Numeric(12, 2)
@@ -124,3 +129,5 @@ class LaptopListing(Base):
     shop: Mapped["Shop"] = relationship(
         back_populates="laptops"
     )
+    
+    

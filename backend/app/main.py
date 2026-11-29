@@ -10,6 +10,11 @@ from app.database import get_db
 
 from app.routers import auth, seller, admin
 
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+
+from app.routers import laptops, marketplace
+
 app = FastAPI(
     title="PriceWise AI API",
     description="Smart Reconditioned Laptop Marketplace",
@@ -28,9 +33,27 @@ app.add_middleware(
         "http://127.0.0.1:3000"
     ],
     allow_credentials=True,
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "PATCH", "DELETE"],
     allow_headers=["*"],
 )
+
+
+# Product image storage
+UPLOAD_ROOT = (
+    Path(__file__).resolve().parent.parent / "uploads"
+)
+
+UPLOAD_ROOT.mkdir(parents=True, exist_ok=True)
+
+app.mount(
+    "/uploads",
+    StaticFiles(directory=str(UPLOAD_ROOT)),
+    name="uploads"
+)
+
+# New marketplace routers
+app.include_router(laptops.router)
+app.include_router(marketplace.router)
 
 
 @app.get("/")
