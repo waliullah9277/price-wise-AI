@@ -15,6 +15,8 @@ from fastapi.staticfiles import StaticFiles
 
 from app.routers import laptops, marketplace
 
+from app.routers import ml
+
 app = FastAPI(
     title="PriceWise AI API",
     description="Smart Reconditioned Laptop Marketplace",
@@ -54,6 +56,8 @@ app.mount(
 # New marketplace routers
 app.include_router(laptops.router)
 app.include_router(marketplace.router)
+
+app.include_router(ml.router)
 
 
 @app.get("/")
