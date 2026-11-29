@@ -2,11 +2,23 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+
+from fastapi import Depends, HTTPException
+from sqlalchemy import inspect, text
+from sqlalchemy.orm import Session
+from app.database import get_db
+
+from app.routers import auth, seller, admin
+
 app = FastAPI(
     title="PriceWise AI API",
     description="Smart Reconditioned Laptop Marketplace",
     version="0.1.0"
 )
+
+app.include_router(auth.router)
+app.include_router(seller.router)
+app.include_router(admin.router)
 
 # Allow frontend to communicate with backend
 app.add_middleware(
@@ -35,4 +47,29 @@ def health_check():
         "status": "ok",
         "service": "PriceWise AI API",
         "version": "0.1.0"
+    }
+
+
+
+
+
+
+@app.get("/api/v1/db-check")
+def check_database(db: Session = Depends(get_db)):
+    db.execute(text("SELECT 1"))
+
+    tables = set(inspect(db.get_bind()).get_table_names())
+
+    required = {"users", "shops", "laptop_listings"}
+
+    if not required.issubset(tables):
+        raise HTTPException(
+            status_code=503,
+            detail="Required tables missing"
+        )
+
+    return {
+        "status": "connected",
+        "database": "SQLite",
+        "tables": sorted(required)
     }
