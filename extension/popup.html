@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PriceWise AI</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div class="brand">
+          <img
+            src="icons/icon48.png"
+            alt="PriceWise AI Logo"
+            class="brand-icon"
+          />
+          <div>
+            <h1>PriceWise AI</h1>
+            <p>Bangladesh Laptop Analyzer</p>
+          </div>
+        </div>
+
+        <span class="version">v1.0</span>
+      </header>
+
+      <!-- Main Navigation -->
+      <nav class="tab-navigation">
+        <button class="tab-btn active" data-tab="analyzePanel">
+          <span>💻</span> Analyze
+        </button>
+
+        <button class="tab-btn" data-tab="chatPanel">
+          <span>✨</span> AI Chat
+        </button>
+      </nav>
+
+      <!-- Analyze Tab -->
+      <section id="analyzePanel" class="tab-panel">
+        <section id="welcome" class="welcome">
+          <div class="welcome-icon">💻</div>
+          <h2>Analyze this laptop</h2>
+          <p>
+            Open a Laptop Village product page and analyze its price using our
+            Bangladesh-trained ML model and Gemini AI.
+          </p>
+          <button id="analyzeBtn">Analyze Laptop</button>
+        </section>
+
+        <section id="loading" class="loading hidden">
+          <div class="spinner"></div>
+          <p>Analyzing laptop price...</p>
+          <small>Connecting to PriceWise AI</small>
+        </section>
+
+        <section id="error" class="error hidden">
+          <h3>Analysis failed</h3>
+          <p id="errorMessage"></p>
+          <button id="retryBtn">Try Again</button>
+        </section>
+
+        <section id="result" class="result hidden">
+          <div class="laptop-info">
+            <span class="eyebrow">ANALYZED LAPTOP</span>
+            <h2 id="laptopName">Laptop name</h2>
+            <p id="laptopSpecs">Laptop specifications</p>
+          </div>
+
+          <div id="dealCard" class="deal-card">
+            <span class="eyebrow">ML DEAL STATUS</span>
+            <h2 id="dealCategory">Good Deal</h2>
+            <p id="dealDescription"></p>
+          </div>
+
+          <div class="price-grid">
+            <div class="price-box">
+              <span>Asking Price</span>
+              <strong id="askingPrice">৳0</strong>
+            </div>
+
+            <div class="price-box highlighted">
+              <span>Estimated Price</span>
+              <strong id="predictedPrice">৳0</strong>
+            </div>
+          </div>
+
+          <div class="difference">
+            <span>Price Difference</span>
+            <strong id="difference">৳0</strong>
+          </div>
+
+          <div class="model-info">
+            <span>ML Model</span>
+            <strong id="modelName">Random Forest</strong>
+            <span>
+              Training records:
+              <strong id="trainingRecords">99</strong>
+            </span>
+          </div>
+
+          <p class="disclaimer">
+            Estimates are based on a small Bangladesh used-laptop asking-price
+            dataset. They are not verified market valuations.
+          </p>
+
+          <section class="gemini-section">
+            <div class="gemini-header">
+              <div>
+                <span class="eyebrow">AI-POWERED INSIGHTS</span>
+                <h2>Gemini AI Analysis</h2>
+              </div>
+              <span class="ai-badge">GEMINI</span>
+            </div>
+
+            <div id="geminiLoading" class="gemini-loading">
+              <div class="spinner small-spinner"></div>
+              <p>Generating AI analysis...</p>
+              <small>Please wait while Gemini analyzes this laptop.</small>
+            </div>
+
+            <div id="geminiError" class="gemini-error hidden">
+              <p id="geminiErrorMessage">
+                Gemini analysis is temporarily unavailable.
+              </p>
+              <button id="geminiRetryBtn" class="secondary-btn">
+                Retry Gemini Analysis
+              </button>
+            </div>
+
+            <div id="geminiResult" class="gemini-result hidden">
+              <div id="geminiSummary" class="gemini-summary"></div>
+              <p class="gemini-model">
+                Powered by <strong id="geminiModel">Google Gemini</strong>
+              </p>
+            </div>
+          </section>
+
+          <button id="reanalyzeBtn" class="secondary-btn">Analyze Again</button>
+        </section>
+      </section>
+
+      <!-- AI Chat Tab -->
+      <section id="chatPanel" class="tab-panel hidden">
+        <div class="chat-header">
+          <div>
+            <span class="eyebrow">YOUR LAPTOP ASSISTANT</span>
+            <h2>Chat with Gemini</h2>
+            <p>Ask anything about laptops and buying decisions.</p>
+          </div>
+          <span class="ai-badge">AI</span>
+        </div>
+
+        <div id="chatContext" class="chat-context">
+          <span class="context-dot"></span>
+          <span id="chatContextText">
+            General laptop assistant · No laptop analyzed
+          </span>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+          <div class="chat-message assistant-message">
+            <div class="message-avatar">✨</div>
+            <div class="message-content">
+              <span class="message-sender">PriceWise AI</span>
+              <p>
+                Hi! I'm your laptop buying assistant. Ask me about laptop
+                specifications, programming, performance, or buying advice.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div id="chatLoading" class="chat-loading hidden">
+          <div class="spinner small-spinner"></div>
+          <span>Gemini is thinking...</span>
+        </div>
+
+        <div id="chatError" class="chat-error hidden"></div>
+
+        <div class="quick-prompts">
+          <button
+            class="quick-prompt"
+            data-prompt="What should I check before buying a used laptop?"
+          >
+            Buying tips
+          </button>
+
+          <button
+            class="quick-prompt"
+            data-prompt="Which laptop specifications are important for programming?"
+          >
+            Programming
+          </button>
+
+          <button
+            class="quick-prompt"
+            data-prompt="How can I check a laptop's battery health?"
+          >
+            Battery health
+          </button>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <textarea
+            id="chatInput"
+            placeholder="Ask Gemini something..."
+            rows="2"
+            maxlength="1500"
+            required
+          ></textarea>
+
+          <button id="chatSendBtn" type="submit">Send</button>
+        </form>
+
+        <div class="chat-footer">
+          <span>Powered by Google Gemini</span>
+          <button id="clearChatBtn" type="button">New Chat</button>
+        </div>
+      </section>
+
+      <footer>
+        <span>PriceWise AI</span>
+        <span>Powered by Machine Learning & Gemini</span>
+      </footer>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

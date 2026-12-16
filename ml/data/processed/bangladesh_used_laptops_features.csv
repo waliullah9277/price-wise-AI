@@ -1,0 +1,100 @@
+﻿brand,model_name,processor_manufacturer,processor_family,processor_model,processor_generation,ram_gb,storage_gb,condition,display_size_inches,display_touchscreen,asking_price_bdt
+Dell,Latitude 3310,Intel,Core i3,,7.0,8.0,256,used,14.0,False,23000
+Dell,Latitude 3310,Intel,Core i3,,8.0,8.0,256,used,14.0,False,24000
+Dell,Latitude 7480,Intel,Core i5,,7.0,8.0,256,used,14.0,False,24500
+HP,ProBook 640 G3,Intel,Core i5,,7.0,8.0,256,used,14.0,False,24900
+Dell,Latitude 3310,Intel,Core i5,,8.0,8.0,256,used,14.0,False,26000
+Lenovo,ThinkPad T480,Intel,Core i5,,8.0,8.0,256,used,14.0,False,26900
+Dell,Latitude 7490 (Touch),Intel,Core i5,,8.0,8.0,256,used,14.0,False,27900
+HP,ProBook 430 G6,Intel,Core i5,,8.0,8.0,256,used,14.0,True,27900
+HP,EliteBook 830 G6,Intel,Core i5,,8.0,8.0,256,used,13.3,False,28900
+HP,EliteBook 745 G5,AMD,Ryzen 5 Pro,2500U,,8.0,256,used,14.0,False,29500
+HP,EliteBook 840 G6,Intel,Core i5,,8.0,8.0,256,used,14.0,False,29500
+Dell,Latitude 7400,Intel,Core i5,,8.0,8.0,256,used,14.0,False,29900
+Dell,Latitude 7490,Intel,Core i7,,8.0,8.0,256,used,14.0,False,30900
+Lenovo,ThinkPad X1 Carbon,Intel,Core i5,,8.0,8.0,256,used,14.0,True,30900
+Lenovo,ThinkPad X13,Intel,Core i5,,10.0,8.0,256,used,13.3,False,32900
+HP,ProBook 430 G7,Intel,Core i5,I5-10210U,10.0,8.0,256,used,13.3,False,32900
+HP,EliteBook 845 G7,AMD,Ryzen 3 Pro,4450U,,8.0,256,used,14.0,False,32900
+HP,EliteBook 745 G6,AMD,Ryzen 7 Pro,3700U,,8.0,256,used,14.0,False,32900
+HP,EliteBook 845 G8,AMD,Ryzen 3 Pro,5450U,,8.0,256,used,14.0,False,33900
+Lenovo,ThinkPad L13,Intel,Core i5,,10.0,16.0,256,used,13.3,False,35500
+Lenovo,ThinkPad X13,Intel,Core i5,,10.0,16.0,256,used,13.3,False,35500
+Dell,Latitude 5420,Intel,Core i5,,11.0,8.0,256,used,14.0,True,35900
+HP,EliteBook 835 G8,AMD,Ryzen 5 Pro,5650U,,8.0,256,used,13.3,False,36500
+HP,EliteBook 845 G7,AMD,Ryzen 5 Pro,4650U,,8.0,256,used,14.0,False,36500
+HP,EliteBook 840 G7,Intel,Core i5,,10.0,8.0,256,used,14.0,False,36500
+Dell,Latitude 5310,Intel,Core i5,,10.0,16.0,256,used,13.3,False,36900
+HP,ZBook 14U G5,Intel,Core i5,,8.0,16.0,256,used,14.0,True,37900
+HP,EliteBook 845 G8,AMD,Ryzen 5 Pro,5650U,,8.0,256,used,14.0,False,37900
+HP,EliteBook 640 G9,Intel,Core i3,,12.0,8.0,256,used,14.0,False,37900
+HP,EliteBook 830 G8,Intel,Core i5,I5-1185G7,11.0,8.0,256,used,13.3,False,38900
+HP,EliteBook 840 G8,Intel,Core i5,,11.0,8.0,256,used,14.0,False,39900
+Lenovo,ThinkPad L13 Yoga X360,Intel,Core i5,I5-10610U,10.0,16.0,256,used,13.3,True,42500
+Microsoft,Surface Laptop 3,Intel,Core i5,,10.0,8.0,256,used,13.5,True,42500
+HP,ZBook Firefly 14 G8,Intel,Core i5,,11.0,8.0,256,used,14.0,False,42500
+HP,EliteBook 845 G8,AMD,Ryzen 5 Pro,5650U,,16.0,256,used,14.0,False,42500
+Lenovo,ThinkPad X1 Carbon,Intel,Core i7,,8.0,8.0,256,used,14.0,True,42500
+Lenovo,ThinkPad X1 Yoga,Intel,Core i5,,8.0,16.0,256,used,14.0,True,43500
+HP,ProBook 435 G8 X360,AMD,Ryzen 5,5600U,,8.0,256,used,13.3,True,43900
+Lenovo,ThinkPad X1 Carbon,Intel,Core i7,,8.0,16.0,256,used,14.0,True,45500
+HP,ProBook 440 G7,Intel,Core i5,,10.0,16.0,512,used,14.0,False,46900
+Lenovo,ThinkPad L13 Yoga X360,Intel,Core i5,I5-1145G7,11.0,16.0,256,used,13.3,True,46900
+HP,EliteBook 630 G9,Intel,Core i5,,12.0,8.0,256,used,13.3,False,48900
+HP,EliteBook 840 G8,Intel,Core i5,,11.0,16.0,512,used,14.0,False,48900
+Lenovo,ThinkPad X1 Carbon,Intel,Core i7,,8.0,16.0,512,used,14.0,True,49500
+Lenovo,ThinkPad X1 Carbon,Intel,Core i5,,10.0,16.0,512,used,14.0,False,52500
+HP,ZBook Firefly 14 G8,Intel,Core i5,,11.0,16.0,512,used,14.0,False,52500
+HP,EliteBook 1030 G8 X360,Intel,Core i5,,11.0,16.0,256,used,13.3,True,53000
+Microsoft,Surface Laptop 4,Intel,Core i5,,11.0,16.0,256,used,13.5,True,54900
+HP,EliteBook 640 G9,Intel,Core i5,,12.0,16.0,512,used,14.0,False,54900
+HP,EliteBook 1040 G7 X360,Intel,Core i5,,10.0,16.0,512,used,14.0,True,55000
+Lenovo,ThinkPad X1 Carbon,Intel,Core i7,,10.0,16.0,512,used,14.0,False,55900
+Lenovo,ThinkPad X1 Yoga X360,Intel,Core i5,I5-10610U,10.0,16.0,256,used,14.0,True,55900
+HP,EliteBook 1030 G8 X360,Intel,Core i5,,11.0,16.0,512,used,13.3,True,58500
+HP,EliteBook 1040 G8,Intel,Core i5,,11.0,16.0,512,used,14.0,True,59500
+HP,EliteBook 840 G9,Intel,Core i5,,12.0,16.0,512,used,14.0,False,59900
+Lenovo,ThinkPad X1 Carbon,Intel,Core i7,,11.0,16.0,512,used,14.0,True,61500
+HP,EliteBook 630 G10,Intel,Core i7,,13.0,16.0,256,used,13.3,False,68900
+HP,EliteBook 845 G9,AMD,Ryzen 7 Pro,6850U,,8.0,512,used,14.0,False,78000
+HP,ProBook 445 G10,AMD,Ryzen 5,7525U,,16.0,512,used,14.0,False,80000
+HP,ProBook 450 G10,Intel,Core i5,,13.0,8.0,512,used,15.6,False,85000
+Lenovo,ThinkPad T490,Intel,Core i5,,8.0,,256,used,,,26000
+HP,ProBook 640 G5,Intel,Core i5,,8.0,8.0,256,used,,,27900
+Lenovo,ThinkPad T480s,Intel,Core i5,,8.0,8.0,256,used,,,29400
+HP,EliteBook 840 G5,Intel,Core i7,,8.0,8.0,256,used,,,34900
+Microsoft,Surface Laptop 3,Intel,Core i5,,10.0,8.0,256,used,,,35400
+HP,ProBook 450 G7,Intel,Core i5,,10.0,8.0,256,used,,,36900
+HP,ProBook 640 G8,Intel,Core i5,,11.0,8.0,256,used,,,36900
+Lenovo,ThinkPad X1 Carbon,Intel,Core i5,,8.0,8.0,256,used,,,36900
+HP,EliteBook 840 G6,Intel,Core i7,,8.0,8.0,256,used,,,37900
+HP,EliteBook 840 G7,Intel,Core i5,,10.0,8.0,256,used,,,37900
+Dell,Latitude 5420,Intel,Core i5,,11.0,8.0,256,refurbished,,,34000
+Lenovo,ThinkPad T14,Intel,Core i5,,10.0,16.0,256,refurbished,,,35000
+HP,EliteBook 840 G8,Intel,Core i5,,11.0,8.0,256,refurbished,,,39500
+HP,EliteBook 840 G7,Intel,Core i5,,10.0,8.0,256,refurbished,,,37000
+Dell,Latitude 5320,Intel,Core i5,,11.0,16.0,256,used,,,34500
+HP,ProBook 440 G7,Intel,Core i5,,10.0,8.0,256,used,,,32500
+Dell,Latitude 5430,Intel,Core i5,,12.0,8.0,256,used,,,36800
+Lenovo,ThinkPad L14,Intel,Core i5,,10.0,8.0,256,used,,,32500
+HP,ZBook Firefly 14 G8,Intel,Core i7,,11.0,16.0,512,used,,,56500
+Dell,Latitude 5490,Intel,Core i5,,8.0,8.0,256,used,,,25500
+Dell,Latitude 5400,Intel,Core i5,I5-8365U,8.0,8.0,256,pre_owned,,,27000
+HP,ProBook 640 G5,Intel,Core i5,,8.0,8.0,256,pre_owned,,,28000
+HP,EliteBook 840 G5,Intel,Core i5,I5-8250U,8.0,8.0,256,pre_owned,,,28500
+Dell,Latitude 7490,Intel,Core i5,I5-8250U,8.0,8.0,256,pre_owned,,,29500
+Dell,Latitude E7470,Intel,Core i5,,6.0,8.0,256,pre_owned,,,29500
+Lenovo,ThinkPad T480s,Intel,Core i5,I5-8260U,8.0,8.0,256,pre_owned,,,29500
+Dell,Latitude 5410,Intel,Core i5,I5-10210U,10.0,8.0,256,pre_owned,,,30000
+HP,EliteBook 840 G6,Intel,Core i5,I5-8365U,8.0,8.0,256,pre_owned,,,30000
+Dell,Latitude 5410,Intel,Core i5,I5-10210U,10.0,16.0,256,pre_owned,,,35000
+HP,EliteBook 840 G5,Intel,Core i7,I7-8650U,8.0,8.0,256,pre_owned,,,35000
+Dell,Latitude 5420,Intel,Core i5,I5-1135G7,11.0,8.0,256,pre_owned,,,36500
+Dell,Dell Latitude 5289 2-in-1,Intel,Core i5,7300U,7.0,8.0,256,used,13.3,,25500
+Dell,Dell Latitude 5320,Intel,Core i5,I5-1145G7,11.0,16.0,256,used,13.3,,34500
+HP,HP Elite Dragonfly G3,Intel,Core i7,I7-1265U,12.0,32.0,512,used,13.3,,75500
+HP,HP EliteBook 840 G9,Intel,Core i7,I7-1265U,12.0,8.0,256,used,14.0,,48600
+HP,HP EliteBook 845 G9,AMD,Ryzen 5 Pro,6650U,,8.0,256,used,14.0,,45500
+Lenovo,Lenovo ThinkPad E14 Gen 2,AMD,Ryzen 5,4500U,,8.0,256,used,14.0,,32500
+Lenovo,Lenovo ThinkPad X13 Gen 2,Intel,Core i7,I7-1165G7,11.0,32.0,256,used,13.3,,50500
+Sony,SONY VAIO Pro PG VJPG13C11N,Intel,Core i5,I5-1035G1,10.0,16.0,256,used,13.3,,28500
