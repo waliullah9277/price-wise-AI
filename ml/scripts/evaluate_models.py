@@ -1,5 +1,6 @@
 
 import pandas as pd
+import numpy as np
 
 from pathlib import Path
 
@@ -11,12 +12,13 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.pipeline import Pipeline
 from sklearn.model_selection import GroupKFold, cross_validate
 
+
 from preprocessing import preprocessor, FEATURE_COLUMNS
 
 
-# -----------------------------------------
-# Project paths
-# -----------------------------------------
+# =================================================
+# PROJECT PATHS
+# =================================================
 
 BASE_DIR = Path(__file__).resolve().parents[1]
 
@@ -29,15 +31,14 @@ DATA_FILE = (
 
 REPORT_DIR = BASE_DIR / "reports"
 
-OUTPUT_FILE = (
-    REPORT_DIR
-    / "model_comparison.csv"
-)
+OUTPUT_FILE = REPORT_DIR / "model_comparison.csv"
+
+FOLD_OUTPUT_FILE = REPORT_DIR / "model_fold_results.csv"
 
 
-# -----------------------------------------
-# Evaluation configuration
-# -----------------------------------------
+# =================================================
+# EVALUATION CONFIGURATION
+# =================================================
 
 TARGET_COLUMN = "asking_price_bdt"
 GROUP_COLUMN = "model_name"
@@ -46,16 +47,20 @@ N_SPLITS = 5
 RANDOM_STATE = 42
 
 
-# -----------------------------------------
-# Main function
-# -----------------------------------------
+# =================================================
+# MAIN FUNCTION
+# =================================================
 
 def main():
 
-    print("\nPRICEWISE AI - MODEL EVALUATION")
-    print("=" * 60)
+    print("\n" + "=" * 70)
+    print("PRICEWISE AI - MACHINE LEARNING MODEL EVALUATION")
+    print("=" * 70)
 
-    # Load dataset
+    # ---------------------------------------------
+    # 1. LOAD DATASET
+    # ---------------------------------------------
+
     if not DATA_FILE.exists():
         raise FileNotFoundError(
             f"Dataset not found: {DATA_FILE}"
@@ -63,7 +68,6 @@ def main():
 
     df = pd.read_csv(DATA_FILE)
 
-    # Validate required columns
     required_columns = (
         FEATURE_COLUMNS
         + [TARGET_COLUMN, GROUP_COLUMN]
@@ -77,15 +81,19 @@ def main():
 
     if missing_columns:
         raise ValueError(
-            f"Missing columns: {missing_columns}"
+            f"Missing required columns: {missing_columns}"
         )
+
+    if df.empty:
+        raise ValueError("Dataset is empty!")
 
     if df[required_columns].isnull().all(axis=1).any():
         raise ValueError(
-            "Invalid records detected in dataset!"
+            "Completely empty records detected!"
         )
 
     X = df[FEATURE_COLUMNS].copy()
+
     y = pd.to_numeric(
         df[TARGET_COLUMN],
         errors="coerce"
@@ -103,25 +111,27 @@ def main():
             "Grouping column contains missing values!"
         )
 
-    # -----------------------------------------
-    # Dataset summary
-    # -----------------------------------------
+    # ---------------------------------------------
+    # 2. DATASET SUMMARY
+    # ---------------------------------------------
 
-    print("Dataset loaded successfully!")
-    print("--------------------------------")
+    print("\nDATASET SUMMARY")
+    print("-" * 70)
 
-    print("Total records:", len(df))
-    print("Input features:", len(FEATURE_COLUMNS))
-    print("Unique laptop models:", groups.nunique())
+    print(f"Total records       : {len(df)}")
+    print(f"Input features      : {len(FEATURE_COLUMNS)}")
+    print(f"Unique laptop models: {groups.nunique()}")
+    print(f"Target variable     : {TARGET_COLUMN}")
+    print(f"Grouping variable   : {GROUP_COLUMN}")
 
     if groups.nunique() < N_SPLITS:
         raise ValueError(
             "Not enough unique groups for GroupKFold!"
         )
 
-    # -----------------------------------------
-    # Define models
-    # -----------------------------------------
+    # ---------------------------------------------
+    # 3. DEFINE MODELS
+    # ---------------------------------------------
 
     models = {
 
@@ -147,17 +157,18 @@ def main():
             random_state=RANDOM_STATE,
             n_jobs=-1
         ),
+
     }
 
-    # -----------------------------------------
-    # Group-based cross-validation
-    # -----------------------------------------
+    # ---------------------------------------------
+    # 4. GROUP-BASED CROSS VALIDATION
+    # ---------------------------------------------
 
     cv = GroupKFold(
         n_splits=N_SPLITS
     )
 
-    # Verify group separation
+    # Verify that groups do not overlap
     for fold, (train_idx, valid_idx) in enumerate(
         cv.split(X, y, groups),
         start=1
@@ -180,32 +191,44 @@ def main():
                 f"Group leakage detected in fold {fold}!"
             )
 
-    print("\nCross-validation configuration")
-    print("--------------------------------")
-    print("Strategy: GroupKFold")
-    print("Number of folds:", N_SPLITS)
-    print("Grouping column:", GROUP_COLUMN)
-    print("Group overlap: 0")
+    print("\nCROSS-VALIDATION CONFIGURATION")
+    print("-" * 70)
 
-    # -----------------------------------------
-    # Evaluation metrics
-    # -----------------------------------------
+    print("Strategy          : GroupKFold")
+    print(f"Number of folds   : {N_SPLITS}")
+    print(f"Grouping column   : {GROUP_COLUMN}")
+    print("Group overlap     : 0")
+
+    # ---------------------------------------------
+    # 5. EVALUATION METRICS
+    # ---------------------------------------------
 
     scoring = {
+
         "mae": "neg_mean_absolute_error",
+
+        "mse": "neg_mean_squared_error",
+
         "rmse": "neg_root_mean_squared_error",
+
         "r2": "r2",
+
     }
 
     results = []
+    fold_results = []
 
-    print("\nStarting model evaluation...")
+    # ---------------------------------------------
+    # 6. EVALUATE MODELS
+    # ---------------------------------------------
 
-    # -----------------------------------------
-    # Evaluate models
-    # -----------------------------------------
+    print("\nSTARTING MODEL EVALUATION")
+    print("=" * 70)
 
     for model_name, model in models.items():
+
+        print(f"\nEvaluating: {model_name}")
+        print("-" * 70)
 
         pipeline = Pipeline(
             steps=[
@@ -222,43 +245,92 @@ def main():
             groups=groups,
             scoring=scoring,
             n_jobs=1,
-            error_score="raise"
+            error_score="raise",
+            return_train_score=False
         )
 
+        # Convert negative sklearn scores to positive errors
         mae_scores = -scores["test_mae"]
+
+        mse_scores = -scores["test_mse"]
+
         rmse_scores = -scores["test_rmse"]
+
         r2_scores = scores["test_r2"]
 
+        # -----------------------------------------
+        # MODEL SUMMARY
+        # -----------------------------------------
+
         result = {
+
             "Model": model_name,
+
             "MAE (BDT)": mae_scores.mean(),
+
             "MAE Std": mae_scores.std(),
+
+            "MSE (BDT^2)": mse_scores.mean(),
+
+            "MSE Std": mse_scores.std(),
+
             "RMSE (BDT)": rmse_scores.mean(),
+
             "RMSE Std": rmse_scores.std(),
+
             "R2": r2_scores.mean(),
+
             "R2 Std": r2_scores.std(),
+
         }
 
         results.append(result)
 
-        print(f"\n{model_name}")
-        print("--------------------------------")
+        # -----------------------------------------
+        # INDIVIDUAL FOLD RESULTS
+        # -----------------------------------------
+
+        for fold_number in range(N_SPLITS):
+
+            fold_results.append({
+
+                "Model": model_name,
+
+                "Fold": fold_number + 1,
+
+                "MAE (BDT)": mae_scores[fold_number],
+
+                "MSE (BDT^2)": mse_scores[fold_number],
+
+                "RMSE (BDT)": rmse_scores[fold_number],
+
+                "R2": r2_scores[fold_number],
+
+            })
+
+        # -----------------------------------------
+        # PRINT MODEL RESULTS
+        # -----------------------------------------
 
         print(
-            f"MAE:  BDT {mae_scores.mean():,.2f}"
+            f"MAE  : BDT {mae_scores.mean():,.2f}"
         )
 
         print(
-            f"RMSE: BDT {rmse_scores.mean():,.2f}"
+            f"MSE  : {mse_scores.mean():,.2f}"
         )
 
         print(
-            f"R2:   {r2_scores.mean():.4f}"
+            f"RMSE : BDT {rmse_scores.mean():,.2f}"
         )
 
-    # -----------------------------------------
-    # Final model comparison
-    # -----------------------------------------
+        print(
+            f"R2   : {r2_scores.mean():.4f}"
+        )
+
+    # ---------------------------------------------
+    # 7. FINAL MODEL COMPARISON
+    # ---------------------------------------------
 
     results_df = pd.DataFrame(results)
 
@@ -267,7 +339,12 @@ def main():
         ascending=True
     ).reset_index(drop=True)
 
-    # Save evaluation results
+    fold_results_df = pd.DataFrame(fold_results)
+
+    # ---------------------------------------------
+    # 8. SAVE REPORTS
+    # ---------------------------------------------
+
     REPORT_DIR.mkdir(
         parents=True,
         exist_ok=True
@@ -279,47 +356,93 @@ def main():
         encoding="utf-8-sig"
     )
 
+    fold_results_df.to_csv(
+        FOLD_OUTPUT_FILE,
+        index=False,
+        encoding="utf-8-sig"
+    )
+
+    # ---------------------------------------------
+    # 9. PRINT FINAL COMPARISON
+    # ---------------------------------------------
+
     print("\n\nFINAL MODEL COMPARISON")
-    print("=" * 75)
+    print("=" * 110)
 
     print(
         results_df.to_string(
             index=False,
             formatters={
+
                 "MAE (BDT)": "{:,.2f}".format,
+
                 "MAE Std": "{:,.2f}".format,
+
+                "MSE (BDT^2)": "{:,.2f}".format,
+
+                "MSE Std": "{:,.2f}".format,
+
                 "RMSE (BDT)": "{:,.2f}".format,
+
                 "RMSE Std": "{:,.2f}".format,
+
                 "R2": "{:.4f}".format,
+
                 "R2 Std": "{:.4f}".format,
+
             }
         )
     )
 
-    # -----------------------------------------
-    # Best model
-    # -----------------------------------------
+    # ---------------------------------------------
+    # 10. BEST PERFORMING MODEL
+    # ---------------------------------------------
 
     best_model = results_df.iloc[0]
 
     print("\nBEST PERFORMING MODEL")
-    print("--------------------------------")
+    print("=" * 70)
 
-    print("Model:", best_model["Model"])
+    print(f"Model: {best_model['Model']}")
+
     print(
-        f"MAE: BDT {best_model['MAE (BDT)']:,.2f}"
+        f"MAE : BDT {best_model['MAE (BDT)']:,.2f}"
     )
+
+    print(
+        f"MSE : {best_model['MSE (BDT^2)']:,.2f}"
+    )
+
     print(
         f"RMSE: BDT {best_model['RMSE (BDT)']:,.2f}"
     )
+
     print(
-        f"R2: {best_model['R2']:.4f}"
+        f"R2  : {best_model['R2']:.4f}"
     )
 
-    print("\nEvaluation completed successfully!")
-    print("Results saved to:")
-    print(OUTPUT_FILE)
+    # ---------------------------------------------
+    # 11. REPORT LOCATIONS
+    # ---------------------------------------------
 
+    print("\nEVALUATION COMPLETED SUCCESSFULLY!")
+    print("=" * 70)
+
+    print("\nGenerated reports:")
+
+    print(f"1. Model comparison: {OUTPUT_FILE}")
+
+    print(f"2. Fold results    : {FOLD_OUTPUT_FILE}")
+
+    print("\nAll evaluation results are based on actual")
+    print("GroupKFold cross-validation experiments.")
+
+    print("=" * 70)
+
+
+# =================================================
+# EXECUTION
+# =================================================
 
 if __name__ == "__main__":
     main()
