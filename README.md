@@ -424,8 +424,7 @@ It demonstrates how Machine Learning, backend API development, browser extension
 
 ## 👨‍💻 Team Member
 
-**Waliullah**
-**Shakib Hasan**
+**Waliullah** || **Shakib Hasan**
 
 Computer Science and Engineering Student  
 Green University of Bangladesh
