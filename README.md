@@ -422,9 +422,10 @@ It demonstrates how Machine Learning, backend API development, browser extension
 
 ---
 
-## 👨‍💻 Author
+## 👨‍💻 Team Member
 
 **Waliullah**
+**Shakib Hasan**
 
 Computer Science and Engineering Student  
 Green University of Bangladesh
